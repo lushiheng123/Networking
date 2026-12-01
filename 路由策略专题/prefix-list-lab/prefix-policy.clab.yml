@@ -1,0 +1,18 @@
+name: prefix-policy
+
+topology:
+  defaults:
+    kind: frr
+    image: quay.io/frrouting/frr:10.7.1
+  nodes:
+    r1:
+      startup-config: r1.conf
+      daemons:
+        - ospfd
+    r2:
+      startup-config: r2.conf
+      daemons:
+        - ospfd
+        - bgpd
+  links:
+    - endpoints: ["r1:eth1", "r2:eth1"]
